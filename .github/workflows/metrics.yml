@@ -1,0 +1,79 @@
+name: Metrics
+on:
+  schedule: [{ cron: "0 0 * * *" }]
+  workflow_dispatch:
+  push: { branches: ["main"] }
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: github-metrics.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: codeby-muzamil
+          template: classic
+          base: header, activity, community, repositories, metadata
+          config_timezone: Asia/Karachi
+          plugin_languages: yes
+          plugin_languages_ignored: html
+          plugin_languages_details: bytes-size, percentage
+          plugin_isocalendar: yes
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_habits_facts: yes
+          plugin_lines: yes
+          plugin_achievements: yes
+          plugin_notable: yes
+          plugin_activity: yes
+          plugin_activity_limit: 5
+          plugin_activity_days: 14
+          plugin_followup: yes
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics-isocalendar.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: codeby-muzamil
+          template: classic
+          base: ""
+          config_timezone: Asia/Karachi
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics-languages.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: codeby-muzamil
+          template: classic
+          base: ""
+          config_timezone: Asia/Karachi
+          plugin_languages: yes
+          plugin_languages_ignored: html
+          plugin_languages_indepth: yes
+          plugin_languages_details: bytes-size, percentage
+          plugin_languages_limit: 8
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics-habits.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: codeby-muzamil
+          template: classic
+          base: ""
+          config_timezone: Asia/Karachi
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_habits_facts: yes
+          plugin_habits_from: 200
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics-achievements.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: codeby-muzamil
+          template: classic
+          base: ""
+          config_timezone: Asia/Karachi
+          plugin_achievements: yes
+          plugin_achievements_display: detailed
+          plugin_achievements_threshold: C
